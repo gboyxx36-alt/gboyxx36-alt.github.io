@@ -32,7 +32,11 @@ canvas{background:white;width:100%;max-width:540px;height:auto;touch-action:none
 .hint{text-align:center;color:#777;font-size:13px;line-height:1.5}
 footer{text-align:center;padding:25px;background:#21154d;color:white}
 input,select{padding:9px;border:1px solid #ddd;border-radius:8px}
-@media(max-width:500px){header{padding:17px}.logo{font-size:19px}.tools button{font-size:12px;padding:9px}}
+@media(max-width:500px){
+header{padding:17px}
+.logo{font-size:19px}
+.tools button{font-size:12px;padding:9px}
+}
 </style>
 </head>
 <body>
@@ -51,16 +55,33 @@ input,select{padding:9px;border:1px solid #ddd;border-radius:8px}
 <section>
  <h2 class="section-title">What can you create?</h2>
  <div class="templates">
-  <div class="template" onclick="loadTemplate('birthday')"><div class="preview" style="background:#ffe1ee;color:#a32367">🎂<br>BIRTHDAY</div><p>Birthday Design</p></div>
-  <div class="template" onclick="loadTemplate('business')"><div class="preview" style="background:#18254b;color:#fff">YOUR<br>BUSINESS</div><p>Business Flyer</p></div>
-  <div class="template" onclick="loadTemplate('sale')"><div class="preview" style="background:#ffdf50;color:#b22d20">BIG SALE!</div><p>Sale Poster</p></div>
-  <div class="template" onclick="loadTemplate('social')"><div class="preview" style="background:#d9eaff;color:#2555a5">SOCIAL<br>POST</div><p>Social Media</p></div>
+  <div class="template" onclick="loadTemplate('birthday')">
+   <div class="preview" style="background:#ffe1ee;color:#a32367">🎂<br>BIRTHDAY</div>
+   <p>Birthday Design</p>
+  </div>
+
+  <div class="template" onclick="loadTemplate('business')">
+   <div class="preview" style="background:#18254b;color:#fff">YOUR<br>BUSINESS</div>
+   <p>Business Flyer</p>
+  </div>
+
+  <div class="template" onclick="loadTemplate('sale')">
+   <div class="preview" style="background:#ffdf50;color:#b22d20">BIG SALE!</div>
+   <p>Sale Poster</p>
+  </div>
+
+  <div class="template" onclick="loadTemplate('social')">
+   <div class="preview" style="background:#d9eaff;color:#2555a5">SOCIAL<br>POST</div>
+   <p>Social Media</p>
+  </div>
  </div>
 </section>
 
 <section id="editor">
  <h2 class="section-title">Your Design Workspace</h2>
+
  <div class="editor">
+
   <div class="tools">
    <button onclick="addText()">＋ Add Text</button>
    <button onclick="addShape('rect')">＋ Square</button>
@@ -70,20 +91,28 @@ input,select{padding:9px;border:1px solid #ddd;border-radius:8px}
    <button onclick="downloadDesign()">⬇ Download PNG</button>
    <input type="file" id="photo" accept="image/*" hidden>
   </div>
+
   <div class="tools">
    <label>Background <input type="color" id="bg" value="#ffffff"></label>
    <label>Text colour <input type="color" id="txtColor" value="#20203a"></label>
    <label>Text size <input type="number" id="txtSize" value="48" min="10" max="180" style="width:70px"></label>
    <button onclick="applyTextStyle()">Apply Text Style</button>
   </div>
+
   <div class="tools">
    <input id="editText" placeholder="Type to edit selected text">
    <button onclick="applyText()">Update Text</button>
   </div>
+
   <div class="canvas-wrap">
    <canvas id="design" width="1080" height="1080"></canvas>
   </div>
-  <p class="hint">Tap an item to select it. Drag it to move it. Add your own photos and text, then download your design.</p>
+
+  <p class="hint">
+   Tap an item to select it. Drag it to move it.
+   Add your own photos and text, then download your design.
+  </p>
+
  </div>
 </section>
 
@@ -96,179 +125,316 @@ input,select{padding:9px;border:1px solid #ddd;border-radius:8px}
 <script>
 const canvas=document.getElementById('design');
 const ctx=canvas.getContext('2d');
+
 let items=[];
 let selected=-1;
 let background='#ffffff';
 let dragging=false;
 let dragOffset={x:0,y:0};
 
-function addText(text='YOUR TEXT HERE',x=540,y=500,size=65,color='#20203a'){
+// ADD TEXT TO CANVAS
+function addCanvasText(text='YOUR TEXT HERE',x=540,y=500,size=65,color='#20203a'){
  items.push({type:'text',text,x,y,size,color});
  selected=items.length-1;
  draw();
 }
+
+// ADD TEXT BUTTON
+function addText(){
+ const value=prompt('What text do you want to add?');
+ if(value && value.trim()){
+  addCanvasText(value.trim());
+ }
+}
+
+// ADD SHAPES
 function addShape(type){
- items.push({type,x:540,y:540,w:300,h:220,color:'#7044e5'});
+ items.push({
+  type,
+  x:540,
+  y:540,
+  w:300,
+  h:220,
+  color:'#7044e5'
+ });
  selected=items.length-1;
  draw();
 }
+
+// DRAW DESIGN
 function draw(){
  ctx.clearRect(0,0,1080,1080);
  ctx.fillStyle=background;
  ctx.fillRect(0,0,1080,1080);
+
  items.forEach((item,i)=>{
   ctx.save();
+
   if(item.type==='text'){
    ctx.font=`bold ${item.size}px Arial`;
    ctx.textAlign='center';
    ctx.textBaseline='middle';
    ctx.fillStyle=item.color;
    ctx.fillText(item.text,item.x,item.y,950);
+
   }else if(item.type==='rect'){
    ctx.fillStyle=item.color;
    ctx.fillRect(item.x-item.w/2,item.y-item.h/2,item.w,item.h);
+
   }else if(item.type==='circle'){
    ctx.fillStyle=item.color;
    ctx.beginPath();
    ctx.arc(item.x,item.y,item.w/2,0,Math.PI*2);
    ctx.fill();
+
   }else if(item.type==='image' && item.image){
-   ctx.drawImage(item.image,item.x-item.w/2,item.y-item.h/2,item.w,item.h);
+   ctx.drawImage(
+    item.image,
+    item.x-item.w/2,
+    item.y-item.h/2,
+    item.w,
+    item.h
+   );
   }
+
   if(i===selected){
    ctx.strokeStyle='#ef3eac';
    ctx.lineWidth=5;
    ctx.setLineDash([12,8]);
+
    if(item.type==='text'){
     ctx.font=`bold ${item.size}px Arial`;
     const w=Math.min(ctx.measureText(item.text).width,950);
-    ctx.strokeRect(item.x-w/2-12,item.y-item.size/2-12,w+24,item.size+24);
+    ctx.strokeRect(
+     item.x-w/2-12,
+     item.y-item.size/2-12,
+     w+24,
+     item.size+24
+    );
    }else{
-    ctx.strokeRect(item.x-item.w/2-5,item.y-item.h/2-5,item.w+10,item.h+10);
+    ctx.strokeRect(
+     item.x-item.w/2-5,
+     item.y-item.h/2-5,
+     item.w+10,
+     item.h+10
+    );
    }
   }
+
   ctx.restore();
  });
 }
-function addTextFromPrompt(){
- const value=prompt('What text do you want to add?');
- if(value)addText(value);
-}
-function addText(){addTextFromPrompt()}
+
+// DELETE SELECTED ITEM
 function deleteSelected(){
- if(selected<0)return alert('Select an item first.');
+ if(selected<0){
+  return alert('Select an item first.');
+ }
  items.splice(selected,1);
  selected=-1;
  draw();
 }
+
+// UPDATE TEXT
 function applyText(){
- if(selected<0 || items[selected].type!=='text')return alert('Select a text item first.');
+ if(selected<0 || items[selected].type!=='text'){
+  return alert('Select a text item first.');
+ }
+
  items[selected].text=document.getElementById('editText').value;
  draw();
 }
+
+// APPLY TEXT STYLE
 function applyTextStyle(){
- if(selected<0 || items[selected].type!=='text')return alert('Select a text item first.');
+ if(selected<0 || items[selected].type!=='text'){
+  return alert('Select a text item first.');
+ }
+
  items[selected].color=document.getElementById('txtColor').value;
- items[selected].size=Math.max(10,Math.min(180,Number(document.getElementById('txtSize').value)||48));
+
+ items[selected].size=Math.max(
+  10,
+  Math.min(180,Number(document.getElementById('txtSize').value)||48)
+ );
+
  draw();
 }
+
+// CHANGE BACKGROUND
 document.getElementById('bg').addEventListener('input',e=>{
  background=e.target.value;
  draw();
 });
+
+// ADD PHOTO
 document.getElementById('photo').addEventListener('change',e=>{
  const file=e.target.files[0];
  if(!file)return;
+
  const reader=new FileReader();
+
  reader.onload=()=>{
   const img=new Image();
+
   img.onload=()=>{
    const ratio=Math.min(650/img.width,650/img.height);
-   items.push({type:'image',image:img,x:540,y:540,w:img.width*ratio,h:img.height*ratio});
+
+   items.push({
+    type:'image',
+    image:img,
+    x:540,
+    y:540,
+    w:img.width*ratio,
+    h:img.height*ratio
+   });
+
    selected=items.length-1;
    draw();
   };
+
   img.src=reader.result;
  };
+
  reader.readAsDataURL(file);
  e.target.value='';
 });
+
+// LOAD TEMPLATES
 function loadTemplate(name){
  items=[];
  background='#ffffff';
+
  if(name==='birthday'){
   background='#ffe1ee';
-  addText('HAPPY',540,330,105,'#b52770');
-  addText('BIRTHDAY!',540,460,105,'#b52770');
-  addText('WISHING YOU THE BEST',540,600,40,'#6e3154');
+
+  addCanvasText('HAPPY',540,330,105,'#b52770');
+  addCanvasText('BIRTHDAY!',540,460,105,'#b52770');
+  addCanvasText('WISHING YOU THE BEST',540,600,40,'#6e3154');
+
  }else if(name==='business'){
   background='#18254b';
-  addText('YOUR BUSINESS',540,390,85,'#ffffff');
-  addText('Quality you can trust',540,520,48,'#f7d77a');
-  addText('CONTACT US TODAY',540,690,40,'#ffffff');
+
+  addCanvasText('YOUR BUSINESS',540,390,85,'#ffffff');
+  addCanvasText('Quality you can trust',540,520,48,'#f7d77a');
+  addCanvasText('CONTACT US TODAY',540,690,40,'#ffffff');
+
  }else if(name==='sale'){
   background='#ffdf50';
-  addText('BIG SALE!',540,390,120,'#b22d20');
-  addText('SPECIAL OFFERS',540,540,65,'#222222');
-  addText('SHOP NOW',540,690,55,'#b22d20');
+
+  addCanvasText('BIG SALE!',540,390,120,'#b22d20');
+  addCanvasText('SPECIAL OFFERS',540,540,65,'#222222');
+  addCanvasText('SHOP NOW',540,690,55,'#b22d20');
+
  }else{
   background='#d9eaff';
-  addText('YOUR IDEA',540,390,100,'#2555a5');
-  addText('MAKE IT HAPPEN',540,540,65,'#20203a');
+
+  addCanvasText('YOUR IDEA',540,390,100,'#2555a5');
+  addCanvasText('MAKE IT HAPPEN',540,540,65,'#20203a');
  }
+
  document.getElementById('bg').value=background;
  selected=-1;
  draw();
 }
+
+// DOWNLOAD DESIGN
 function downloadDesign(){
+ const oldSelected=selected;
  selected=-1;
  draw();
+
  const link=document.createElement('a');
  link.download='gtech-design.png';
  link.href=canvas.toDataURL('image/png');
  link.click();
+
+ selected=oldSelected;
+ draw();
 }
+
+// GET CANVAS POSITION
 function getPosition(e){
  const rect=canvas.getBoundingClientRect();
- return {x:(e.clientX-rect.left)*1080/rect.width,y:(e.clientY-rect.top)*1080/rect.height};
+
+ return {
+  x:(e.clientX-rect.left)*1080/rect.width,
+  y:(e.clientY-rect.top)*1080/rect.height
+ };
 }
+
+// SELECT ITEM
 function hitTest(p,item){
  if(item.type==='text'){
   ctx.font=`bold ${item.size}px Arial`;
   const w=Math.min(ctx.measureText(item.text).width,950);
-  return p.x>=item.x-w/2-15 && p.x<=item.x+w/2+15 && p.y>=item.y-item.size/2-15 && p.y<=item.y+item.size/2+15;
+
+  return p.x>=item.x-w/2-15 &&
+   p.x<=item.x+w/2+15 &&
+   p.y>=item.y-item.size/2-15 &&
+   p.y<=item.y+item.size/2+15;
  }
- return p.x>=item.x-item.w/2 && p.x<=item.x+item.w/2 && p.y>=item.y-item.h/2 && p.y<=item.y+item.h/2;
+
+ return p.x>=item.x-item.w/2 &&
+  p.x<=item.x+item.w/2 &&
+  p.y>=item.y-item.h/2 &&
+  p.y<=item.y+item.h/2;
 }
+
+// POINTER DOWN
 canvas.addEventListener('pointerdown',e=>{
  const p=getPosition(e);
  selected=-1;
+
  for(let i=items.length-1;i>=0;i--){
-  if(hitTest(p,items[i])){selected=i;break;}
+  if(hitTest(p,items[i])){
+   selected=i;
+   break;
+  }
  }
+
  if(selected>=0){
   dragging=true;
+
   dragOffset.x=p.x-items[selected].x;
   dragOffset.y=p.y-items[selected].y;
+
   canvas.setPointerCapture(e.pointerId);
+
   if(items[selected].type==='text'){
    document.getElementById('editText').value=items[selected].text;
    document.getElementById('txtColor').value=items[selected].color;
    document.getElementById('txtSize').value=items[selected].size;
   }
  }
+
  draw();
 });
+
+// POINTER MOVE
 canvas.addEventListener('pointermove',e=>{
- if(!dragging||selected<0)return;
+ if(!dragging || selected<0)return;
+
  const p=getPosition(e);
+
  items[selected].x=p.x-dragOffset.x;
  items[selected].y=p.y-dragOffset.y;
+
  draw();
 });
-canvas.addEventListener('pointerup',()=>dragging=false);
-canvas.addEventListener('pointercancel',()=>dragging=false);
+
+// POINTER UP
+canvas.addEventListener('pointerup',()=>{
+ dragging=false;
+});
+
+canvas.addEventListener('pointercancel',()=>{
+ dragging=false;
+});
+
+// INITIAL DRAW
 draw();
 </script>
+
 </body>
 </html>
