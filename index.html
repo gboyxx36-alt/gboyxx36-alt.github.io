@@ -1,235 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#5427d8">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GTech Design Studio</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="theme-color" content="#101323">
 <style>
-:root{--purple:#6336dc;--ink:#20203a;--muted:#6d6b80;--bg:#f5f3ff}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(120deg,#5427d8,#2675ed);color:#fff;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:21px}button,a.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--purple);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
-header button{background:#fff;color:#5427d8}.ghost{background:#eee9ff;color:#5030b5}.danger{background:#b42318}
-main{max-width:1150px;margin:auto;padding:22px 16px}.hero{text-align:center;padding:35px 16px 28px;background:linear-gradient(120deg,#eee7ff,#e4efff);border-radius:18px}
-.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 12px}.hero p{max-width:650px;margin:0 auto 20px;line-height:1.6;color:#555}
-.panel{background:white;padding:18px;border-radius:16px;box-shadow:0 4px 18px #25205a12;margin-top:20px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{max-width:100%}
-input,select{padding:11px;border:1px solid #ddd;border-radius:9px;font:inherit;max-width:100%}
-input[type=email],input[type=password]{width:100%}
-label{font-size:14px;color:#514e65}.muted{color:var(--muted);font-size:14px}.hidden{display:none!important}
-.auth{max-width:440px;margin:20px auto}.auth h2,.panel h2{margin-top:0}
-.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}
-.templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}
-.template{background:#fff;padding:10px;border-radius:14px;text-align:center;cursor:pointer;border:2px solid transparent;box-shadow:0 4px 15px #25205a12}
-.template:hover{border-color:#7044e5}.preview{height:112px;border-radius:9px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:bold;font-size:20px;padding:8px}
-.tools{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:13px;align-items:center}.tools button{background:#eee9ff;color:#5030b5}
-.canvas-wrap{background:#e8e8ee;border-radius:12px;padding:10px;display:flex;justify-content:center;overflow:hidden}
-canvas{background:white;width:100%;max-width:540px;height:auto;touch-action:none;box-shadow:0 3px 15px #0002}
-.status{padding:10px 12px;border-radius:9px;background:#f0edff;color:#44318a;margin:12px 0;font-size:14px}
-footer{text-align:center;padding:24px;background:#21154d;color:white;margin-top:28px}
-@media(max-width:520px){header{padding:14px}.logo{font-size:18px}.tools button{font-size:12px;padding:9px}}
+:root{--bg:#0b1020;--panel:#151c31;--muted:#9aa6c2;--accent:#8b5cf6;--cyan:#22d3ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f8ff;font:16px system-ui,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 5%;border-bottom:1px solid #27304a;background:#101629;position:sticky;top:0}
+.brand{font-weight:800;font-size:22px}.brand span{color:#a78bfa}button,.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:white;font-weight:700;cursor:pointer;text-decoration:none}
+button.secondary,.secondary{background:#29334f}.wrap{max-width:1150px;margin:auto;padding:28px 5%}
+.hero{padding:54px 0 32px}.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:0 0 15px}.hero p{color:var(--muted);max-width:650px;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:22px}.card{background:var(--panel);border:1px solid #29334f;border-radius:18px;padding:18px}.card h3{margin:8px 0}.muted{color:var(--muted)}.editor{display:grid;grid-template-columns:260px 1fr;gap:18px;margin-top:28px}
+.tools{background:var(--panel);padding:16px;border-radius:16px}.tools button{width:100%;margin:5px 0}.stage{background:#202943;border-radius:16px;padding:18px;min-height:460px;display:grid;place-items:center}
+canvas{background:white;max-width:100%;height:auto;box-shadow:0 8px 30px #0006;touch-action:pan-y}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input{width:100%;padding:10px;border-radius:9px;border:1px solid #46516e;background:#0e1528;color:white;margin:6px 0}
+@media(max-width:700px){.editor{grid-template-columns:1fr}.stage{min-height:320px}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">🎨 GTech Design Studio</div>
- <div class="row">
-  <span id="userLabel" class="muted" style="color:white">Not signed in</span>
-  <button id="authToggle">Sign in / Sign up</button>
-  <button id="logoutBtn" class="hidden">Sign out</button>
- </div>
-</header>
-<main>
- <section class="hero">
-  <h1>Bring Your Ideas to Life.</h1>
-  <p>Create flyers, posters, birthday cards and social media designs. Sign in to use your personal design workspace.</p>
-  <button onclick="document.getElementById('workspace').scrollIntoView({behavior:'smooth'})">Start Creating ↓</button>
- </section>
-
- <section id="authPanel" class="panel auth hidden">
-  <div class="tabs"><button id="showLogin" class="ghost">Sign in</button><button id="showSignup" class="ghost">Create account</button></div>
-  <h2 id="authTitle">Welcome back</h2>
-  <form id="authForm">
-   <label>Email</label><input id="authEmail" type="email" autocomplete="email" required>
-   <label>Password</label><input id="authPassword" type="password" minlength="6" autocomplete="current-password" required>
-   <button id="authSubmit" type="submit" style="width:100%;margin-top:12px">Sign in</button>
-  </form>
-  <p class="muted">Use an email address you can access. Never share your password.</p>
- </section>
-
- <section class="panel">
-  <h2>What can you create?</h2>
-  <div class="templates">
-   <div class="template" onclick="loadTemplate('birthday')"><div class="preview" style="background:#ffe1ee;color:#a32367">🎂<br>BIRTHDAY</div><p>Birthday Design</p></div>
-   <div class="template" onclick="loadTemplate('business')"><div class="preview" style="background:#18254b;color:white">YOUR<br>BUSINESS</div><p>Business Flyer</p></div>
-   <div class="template" onclick="loadTemplate('sale')"><div class="preview" style="background:#ffdf50;color:#b22d20">BIG SALE!</div><p>Sale Poster</p></div>
-   <div class="template" onclick="loadTemplate('social')"><div class="preview" style="background:#d9eaff;color:#2555a5">SOCIAL<br>POST</div><p>Social Media</p></div>
-  </div>
- </section>
-
- <section id="workspace" class="panel">
-  <h2>Your Design Workspace</h2>
-  <div id="workspaceNotice" class="status">You can try the editor now. Sign in to access your account profile.</div>
-  <div class="tools">
-   <button onclick="addText()">＋ Add Text</button>
-   <button onclick="addShape('rect')">＋ Square</button>
-   <button onclick="addShape('circle')">＋ Circle</button>
-   <button onclick="document.getElementById('photo').click()">＋ Add Photo</button>
-   <button onclick="deleteSelected()">Delete Selected</button>
-   <button onclick="downloadDesign()">⬇ Download PNG</button>
-   <input type="file" id="photo" accept="image/*" hidden>
-  </div>
-  <div class="tools">
-   <label>Background <input type="color" id="bg" value="#ffffff"></label>
-   <label>Text colour <input type="color" id="txtColor" value="#20203a"></label>
-   <label>Text size <input type="number" id="txtSize" value="48" min="10" max="180" style="width:78px"></label>
-   <button onclick="applyTextStyle()">Apply Text Style</button>
-  </div>
-  <div class="tools">
-   <input id="editText" placeholder="Type to edit selected text" style="flex:1;min-width:180px">
-   <button onclick="applyText()">Update Text</button>
-  </div>
-  <div class="canvas-wrap"><canvas id="design" width="1080" height="1080"></canvas></div>
-  <p class="muted">Tap an item to select it. Drag to move it. Add photos and text, then download your design.</p>
- </section>
-
- <section class="panel">
-  <h2>AI Design Studio</h2>
-  <p>AI image generation and advanced AI photo editing need a secure server-side AI provider connection. This starter site deliberately does not expose secret AI keys in the browser.</p>
-  <div class="status">AI generation is not activated yet. Connect an AI provider through a Supabase Edge Function before enabling paid or free AI credits.</div>
- </section>
- <section class="panel">
-  <h2>Share your design</h2>
-  <p class="muted">Download your PNG, then share it to TikTok or another social platform. Direct TikTok account integration requires a registered TikTok developer app and OAuth setup.</p>
-  <button class="ghost" onclick="shareDesign()">Share / open share options</button>
- </section>
+<header><div class="brand">GTech <span>Design Studio</span></div><div><span id="userEmail" class="muted"></span> <button id="logout" class="secondary" hidden>Sign out</button></div></header>
+<main class="wrap">
+<section class="hero"><p class="muted">WELCOME TO YOUR CREATIVE SPACE</p><h1>Make designs that<br><span style="color:#a78bfa">stand out.</span></h1><p>Create flyers, birthday designs, sale posters and social media graphics using the simple design workspace below.</p></section>
+<h2>Choose a starting point</h2>
+<div class="cards">
+<div class="card"><div style="font-size:30px">🎂</div><h3>Birthday Design</h3><p class="muted">Create a celebration graphic.</p><button onclick="startTemplate('Birthday Celebration')">Use template</button></div>
+<div class="card"><div style="font-size:30px">📣</div><h3>Business Flyer</h3><p class="muted">Promote a product or service.</p><button onclick="startTemplate('Your Business Here')">Use template</button></div>
+<div class="card"><div style="font-size:30px">🛍️</div><h3>Sale Poster</h3><p class="muted">Announce a special offer.</p><button onclick="startTemplate('BIG SALE')">Use template</button></div>
+<div class="card"><div style="font-size:30px">📱</div><h3>Social Media</h3><p class="muted">Create a post for your page.</p><button onclick="startTemplate('Follow Us')">Use template</button></div>
+</div>
+<section class="editor" id="studio"><aside class="tools"><h2>Design tools</h2><label>Add text</label><input id="textInput" placeholder="Type your text"><button id="addText">Add text</button><label>Text colour</label><input id="textColor" type="color" value="#222222"><label>Background colour</label><input id="bgColor" type="color" value="#ffffff"><button id="addShape" class="secondary">Add a shape</button><label>Upload photo</label><input id="photoInput" type="file" accept="image/*"><button id="download">Download PNG</button><p class="muted" style="font-size:12px">Your current design is edited in this browser. Cloud design saving and AI image generation are not enabled yet.</p></aside>
+<div><div class="toolbar"><button class="secondary" id="clear">Clear canvas</button><button class="secondary" id="share">Share</button></div><div class="stage"><canvas id="canvas" width="800" height="600"></canvas></div></div></section>
 </main>
-<footer><h3>GTech Design Studio</h3><p>Your ideas. Your creativity. Your designs.</p><p>© 2026 GTech Design Studio</p></footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = 'https://mtiyvjibhxktjrrsjitc.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_4DgqZXT-c9QpIqp1hYa6jQ_looYG-2U';
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-let authMode='login';
-const authPanel=document.getElementById('authPanel');
-const authForm=document.getElementById('authForm');
-const authToggle=document.getElementById('authToggle');
-const logoutBtn=document.getElementById('logoutBtn');
-const userLabel=document.getElementById('userLabel');
-const workspaceNotice=document.getElementById('workspaceNotice');
-
-function showAuth(mode='login'){
- authMode=mode; authPanel.classList.remove('hidden');
- document.getElementById('authTitle').textContent=mode==='signup'?'Create your account':'Welcome back';
- document.getElementById('authSubmit').textContent=mode==='signup'?'Create account':'Sign in';
- document.getElementById('authPassword').autocomplete=mode==='signup'?'new-password':'current-password';
-}
-authToggle.addEventListener('click',()=>showAuth('login'));
-document.getElementById('showLogin').addEventListener('click',()=>showAuth('login'));
-document.getElementById('showSignup').addEventListener('click',()=>showAuth('signup'));
-authForm.addEventListener('submit',async e=>{
- e.preventDefault();
- const email=document.getElementById('authEmail').value.trim();
- const password=document.getElementById('authPassword').value;
- const submit=document.getElementById('authSubmit');
- submit.disabled=true;
- try{
-  let result;
-  if(authMode==='signup') result=await supabaseClient.auth.signUp({email,password});
-  else result=await supabaseClient.auth.signInWithPassword({email,password});
-  if(result.error) throw result.error;
-  if(authMode==='signup' && !result.data.session){
-   alert('Account created. Check your email for the confirmation link, then sign in.');
-  }else{
-   alert(authMode==='signup'?'Account created and signed in.':'You are signed in.');
-  }
-  authPanel.classList.add('hidden');
-  await refreshAuth();
- }catch(err){alert(err.message||'Authentication failed.')}
- finally{submit.disabled=false;}
-});
-logoutBtn.addEventListener('click',async()=>{
- const {error}=await supabaseClient.auth.signOut();
- if(error) alert(error.message);
- await refreshAuth();
-});
-async function refreshAuth(){
- const {data:{session}}=await supabaseClient.auth.getSession();
- if(session){
-  userLabel.textContent=session.user.email||'Signed in';
-  authToggle.classList.add('hidden');logoutBtn.classList.remove('hidden');
-  workspaceNotice.textContent='Signed in. Your account is connected to Supabase. Designs currently download to your device; cloud design saving will be added in a later version.';
- }else{
-  userLabel.textContent='Not signed in';
-  authToggle.classList.remove('hidden');logoutBtn.classList.add('hidden');
-  workspaceNotice.textContent='You can try the editor now. Sign in to access your account profile.';
- }
-}
-supabaseClient.auth.onAuthStateChange(()=>refreshAuth());
-refreshAuth();
-
-const canvas=document.getElementById('design'),ctx=canvas.getContext('2d');
-let items=[],selected=-1,background='#ffffff',dragging=false,dragOffset={x:0,y:0};
-function addCanvasText(text='YOUR TEXT HERE',x=540,y=500,size=65,color='#20203a'){
- items.push({type:'text',text,x,y,size,color});selected=items.length-1;draw();
-}
-function addText(){const value=prompt('What text do you want to add?');if(value&&value.trim())addCanvasText(value.trim());}
-function addShape(type){items.push({type,x:540,y:540,w:300,h:220,color:'#7044e5'});selected=items.length-1;draw();}
-function draw(){
- ctx.clearRect(0,0,1080,1080);ctx.fillStyle=background;ctx.fillRect(0,0,1080,1080);
- items.forEach((item,i)=>{ctx.save();
-  if(item.type==='text'){ctx.font=`bold ${item.size}px Arial`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=item.color;ctx.fillText(item.text,item.x,item.y,950);}
-  else if(item.type==='rect'){ctx.fillStyle=item.color;ctx.fillRect(item.x-item.w/2,item.y-item.h/2,item.w,item.h);}
-  else if(item.type==='circle'){ctx.fillStyle=item.color;ctx.beginPath();ctx.arc(item.x,item.y,item.w/2,0,Math.PI*2);ctx.fill();}
-  else if(item.type==='image'&&item.image){ctx.drawImage(item.image,item.x-item.w/2,item.y-item.h/2,item.w,item.h);}
-  if(i===selected){ctx.strokeStyle='#ef3eac';ctx.lineWidth=5;ctx.setLineDash([12,8]);
-   if(item.type==='text'){ctx.font=`bold ${item.size}px Arial`;const w=Math.min(ctx.measureText(item.text).width,950);ctx.strokeRect(item.x-w/2-12,item.y-item.size/2-12,w+24,item.size+24);}
-   else ctx.strokeRect(item.x-item.w/2-5,item.y-item.h/2-5,item.w+10,item.h+10);
-  }ctx.restore();
- });
-}
-function deleteSelected(){if(selected<0)return alert('Select an item first.');items.splice(selected,1);selected=-1;draw();}
-function applyText(){if(selected<0||items[selected].type!=='text')return alert('Select a text item first.');items[selected].text=document.getElementById('editText').value;draw();}
-function applyTextStyle(){if(selected<0||items[selected].type!=='text')return alert('Select a text item first.');items[selected].color=document.getElementById('txtColor').value;items[selected].size=Math.max(10,Math.min(180,Number(document.getElementById('txtSize').value)||48));draw();}
-document.getElementById('bg').addEventListener('input',e=>{background=e.target.value;draw();});
-document.getElementById('photo').addEventListener('change',e=>{
- const file=e.target.files[0];if(!file)return;const reader=new FileReader();
- reader.onload=()=>{const img=new Image();img.onload=()=>{const ratio=Math.min(650/img.width,650/img.height);items.push({type:'image',image:img,x:540,y:540,w:img.width*ratio,h:img.height*ratio});selected=items.length-1;draw();};img.src=reader.result;};
- reader.readAsDataURL(file);e.target.value='';
-});
-function loadTemplate(name){
- items=[];background='#ffffff';
- if(name==='birthday'){background='#ffe1ee';addCanvasText('HAPPY',540,330,105,'#b52770');addCanvasText('BIRTHDAY!',540,460,105,'#b52770');addCanvasText('WISHING YOU THE BEST',540,600,40,'#6e3154');}
- else if(name==='business'){background='#18254b';addCanvasText('YOUR BUSINESS',540,390,85,'#ffffff');addCanvasText('Quality you can trust',540,520,48,'#f7d77a');addCanvasText('CONTACT US TODAY',540,690,40,'#ffffff');}
- else if(name==='sale'){background='#ffdf50';addCanvasText('BIG SALE!',540,390,120,'#b22d20');addCanvasText('SPECIAL OFFERS',540,540,65,'#222222');addCanvasText('SHOP NOW',540,690,55,'#b22d20');}
- else{background='#d9eaff';addCanvasText('YOUR IDEA',540,390,100,'#2555a5');addCanvasText('MAKE IT HAPPEN',540,540,65,'#20203a');}
- document.getElementById('bg').value=background;selected=-1;draw();document.getElementById('workspace').scrollIntoView({behavior:'smooth'});
-}
-function downloadDesign(){
- const previous=selected;selected=-1;draw();const link=document.createElement('a');link.download='gtech-design.png';link.href=canvas.toDataURL('image/png');link.click();selected=previous;draw();
-}
-function getPosition(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*1080/r.width,y:(e.clientY-r.top)*1080/r.height};}
-function hitTest(p,item){
- if(item.type==='text'){ctx.font=`bold ${item.size}px Arial`;const w=Math.min(ctx.measureText(item.text).width,950);return p.x>=item.x-w/2-15&&p.x<=item.x+w/2+15&&p.y>=item.y-item.size/2-15&&p.y<=item.y+item.size/2+15;}
- return p.x>=item.x-item.w/2&&p.x<=item.x+item.w/2&&p.y>=item.y-item.h/2&&p.y<=item.y+item.h/2;
-}
-canvas.addEventListener('pointerdown',e=>{const p=getPosition(e);selected=-1;for(let i=items.length-1;i>=0;i--){if(hitTest(p,items[i])){selected=i;break;}}
- if(selected>=0){dragging=true;dragOffset.x=p.x-items[selected].x;dragOffset.y=p.y-items[selected].y;canvas.setPointerCapture(e.pointerId);if(items[selected].type==='text'){document.getElementById('editText').value=items[selected].text;document.getElementById('txtColor').value=items[selected].color;document.getElementById('txtSize').value=items[selected].size;}}draw();});
-canvas.addEventListener('pointermove',e=>{if(!dragging||selected<0)return;const p=getPosition(e);items[selected].x=p.x-dragOffset.x;items[selected].y=p.y-dragOffset.y;draw();});
-canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
-async function shareDesign(){
- try{
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-  if(!blob)throw new Error('Could not create image.');
-  const file=new File([blob],'gtech-design.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My GTech Design'});}
-  else{downloadDesign();alert('Your design was downloaded. Open TikTok and upload it from your gallery.');}
- }catch(err){if(err.name!=='AbortError')alert('Use Download PNG, then upload the image in TikTok.');}
-}
-draw();
+const SUPABASE_URL='https://mtiyvjibhxktjrrsjitc.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_4DgqZXT-c9QpIqp1hYa6jQ_looYG-2U';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+(async()=>{const {data:{session}}=await sb.auth.getSession();if(!session){location.replace('login.html');return;}document.getElementById('userEmail').textContent=session.user.email||'';document.getElementById('logout').hidden=false;})();
+document.getElementById('logout').onclick=async()=>{await sb.auth.signOut();location.replace('login.html');};
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d');let items=[];
+function redraw(){ctx.fillStyle=document.getElementById('bgColor').value;ctx.fillRect(0,0,canvas.width,canvas.height);for(const it of items){if(it.type==='text'){ctx.fillStyle=it.color;ctx.font=it.font||'bold 48px Arial';ctx.fillText(it.text,it.x,it.y);}else if(it.type==='rect'){ctx.fillStyle=it.color;ctx.fillRect(it.x,it.y,it.w,it.h);}else if(it.type==='image'){ctx.drawImage(it.image,it.x,it.y,it.w,it.h);}}}
+function startTemplate(text){items=[{type:'text',text,x:70,y:290,color:'#222',font:'bold 58px Arial'}];redraw();document.getElementById('studio').scrollIntoView({behavior:'smooth'});}
+document.getElementById('addText').onclick=()=>{const text=document.getElementById('textInput').value.trim();if(!text)return;items.push({type:'text',text,x:60,y:100+items.length*65,color:document.getElementById('textColor').value,font:'bold 44px Arial'});redraw();};
+document.getElementById('bgColor').oninput=redraw;
+document.getElementById('addShape').onclick=()=>{items.push({type:'rect',x:100,y:150,w:240,h:120,color:document.getElementById('textColor').value});redraw();};
+document.getElementById('photoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const scale=Math.min(400/img.width,300/img.height,1);items.push({type:'image',image:img,x:100,y:100,w:img.width*scale,h:img.height*scale});redraw();};img.src=URL.createObjectURL(f);};
+document.getElementById('clear').onclick=()=>{items=[];redraw();};
+document.getElementById('download').onclick=()=>{const a=document.createElement('a');a.download='gtech-design.png';a.href=canvas.toDataURL('image/png');a.click();};
+document.getElementById('share').onclick=async()=>{canvas.toBlob(async blob=>{const file=new File([blob],'gtech-design.png',{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'My GTech design'});}catch(e){}}else{document.getElementById('download').click();alert('Your design was downloaded. You can now share it from your phone.');}});};
+redraw();
 </script>
-</body>
-</html>
+</body></html>
