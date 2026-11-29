@@ -1,56 +1,598 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5046802095819536"
-     crossorigin="anonymous"></script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07152f">
+<meta name="description" content="GTech Design Studio - Your creative space for professional digital designs.">
+
 <title>GTech Design Studio</title>
-<meta name="theme-color" content="#101323">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5046802095819536" crossorigin="anonymous"></script>
+
 <style>
-:root{--bg:#0b1020;--panel:#151c31;--muted:#9aa6c2;--accent:#8b5cf6;--cyan:#22d3ee}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f8ff;font:16px system-ui,Arial,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;padding:16px 5%;border-bottom:1px solid #27304a;background:#101629;position:sticky;top:0}
-.brand{font-weight:800;font-size:22px}.brand span{color:#a78bfa}button,.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:white;font-weight:700;cursor:pointer;text-decoration:none}
-button.secondary,.secondary{background:#29334f}.wrap{max-width:1150px;margin:auto;padding:28px 5%}
-.hero{padding:54px 0 32px}.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:0 0 15px}.hero p{color:var(--muted);max-width:650px;line-height:1.7}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:22px}.card{background:var(--panel);border:1px solid #29334f;border-radius:18px;padding:18px}.card h3{margin:8px 0}.muted{color:var(--muted)}.editor{display:grid;grid-template-columns:260px 1fr;gap:18px;margin-top:28px}
-.tools{background:var(--panel);padding:16px;border-radius:16px}.tools button{width:100%;margin:5px 0}.stage{background:#202943;border-radius:16px;padding:18px;min-height:460px;display:grid;place-items:center}
-canvas{background:white;max-width:100%;height:auto;box-shadow:0 8px 30px #0006;touch-action:pan-y}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-input{width:100%;padding:10px;border-radius:9px;border:1px solid #46516e;background:#0e1528;color:white;margin:6px 0}
-@media(max-width:700px){.editor{grid-template-columns:1fr}.stage{min-height:320px}}
+:root {
+  --bg:#07152f;
+  --panel:#102344;
+  --panel2:#142b50;
+  --blue:#087cff;
+  --cyan:#35c8ff;
+  --white:#f5f9ff;
+  --muted:#9bb1d1;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,system-ui,sans-serif;
+}
+button,input {font:inherit}
+button {
+  border:0;
+  cursor:pointer;
+  border-radius:10px;
+  padding:12px 17px;
+  font-weight:bold;
+}
+.primary {
+  background:linear-gradient(120deg,#087cff,#24c6ff);
+  color:white;
+}
+.secondary {
+  background:#203b62;
+  color:white;
+}
+
+/* OPENING ANIMATION */
+#splash {
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:#06132b;
+  display:grid;
+  place-items:center;
+  transition:opacity .8s ease,visibility .8s;
+}
+#splash.hide {
+  opacity:0;
+  visibility:hidden;
+}
+.splash-content {text-align:center}
+.splash-logo {
+  font-size:100px;
+  font-weight:1000;
+  letter-spacing:-12px;
+  color:#fff;
+  text-shadow:
+    0 0 10px #078cff,
+    0 0 25px #078cff,
+    0 0 55px #078cff,
+    0 0 90px #078cff;
+  animation:flash 1.2s infinite alternate;
+}
+.splash-name {
+  font-size:21px;
+  font-weight:bold;
+  letter-spacing:4px;
+  margin-top:15px;
+}
+.splash-tag {
+  color:#55c9ff;
+  font-size:11px;
+  letter-spacing:4px;
+  margin-top:12px;
+}
+@keyframes flash {
+  from {opacity:.65;transform:scale(.96)}
+  to {opacity:1;transform:scale(1.04)}
+}
+
+/* HEADER */
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:17px 5%;
+  background:#0b1d3a;
+  border-bottom:1px solid #23446e;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.brand {
+  font-size:21px;
+  font-weight:900;
+}
+.brand b {color:#31baff}
+.brand small {
+  display:block;
+  color:#91b6e4;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:4px;
+}
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+#userEmail {
+  font-size:12px;
+  color:#a9c4e7;
+  max-width:110px;
+  overflow:hidden;
+}
+.wrap {
+  max-width:1200px;
+  margin:auto;
+  padding:25px 5%;
+}
+
+/* HERO */
+.hero {
+  background:
+    radial-gradient(ellipse at 90% 10%,#087cff55,transparent 45%),
+    linear-gradient(120deg,#102b53,#07152f);
+  border:1px solid #244c7e;
+  border-radius:24px;
+  padding:45px 30px;
+  overflow:hidden;
+}
+.eyebrow {
+  color:#44c5ff;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+.hero h1 {
+  font-size:clamp(36px,7vw,65px);
+  line-height:1.05;
+  margin:17px 0;
+}
+.hero h1 span {color:#35baff}
+.hero p {
+  color:#b4c8e4;
+  line-height:1.7;
+  max-width:570px;
+}
+.hero-buttons {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:24px;
+}
+
+/* SECTIONS */
+.section-title {
+  margin:38px 0 17px;
+  font-size:22px;
+}
+.muted {color:var(--muted)}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:15px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid #244269;
+  border-radius:17px;
+  padding:19px;
+  transition:.2s;
+}
+.card:hover {
+  transform:translateY(-4px);
+  border-color:#168cff;
+}
+.card-icon {
+  font-size:34px;
+  margin-bottom:13px;
+}
+.card h3 {margin:0 0 9px}
+.card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+}
+.card button {width:100%;margin-top:10px}
+
+/* EDITOR */
+.editor {
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:17px;
+}
+.tools,.workspace {
+  background:var(--panel);
+  border:1px solid #244269;
+  border-radius:17px;
+  padding:17px;
+}
+.tools label {
+  display:block;
+  margin-top:15px;
+  font-size:13px;
+  color:#c4d7f0;
+}
+.tools input {
+  width:100%;
+  padding:11px;
+  border:1px solid #38577f;
+  background:#081a36;
+  color:white;
+  border-radius:9px;
+  margin-top:7px;
+}
+.tools button {width:100%;margin-top:10px}
+.color-input {height:42px}
+.stage {
+  background:#1b3457;
+  border-radius:13px;
+  min-height:350px;
+  padding:15px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+canvas {
+  background:white;
+  max-width:100%;
+  height:auto;
+  touch-action:pan-y;
+  box-shadow:0 8px 35px #0007;
+}
+.toolbar {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:13px;
+}
+.toolbar button {font-size:12px}
+.workspace h2 {margin-top:0}
+
+/* FOOTER */
+footer {
+  border-top:1px solid #244269;
+  padding:30px 5%;
+  margin-top:55px;
+  text-align:center;
+  color:#91a9cb;
+  font-size:13px;
+  line-height:1.8;
+}
+footer strong {color:#35baff}
+
+@media(max-width:700px) {
+  header {padding:14px 4%}
+  .brand {font-size:17px}
+  .brand small {font-size:8px}
+  .wrap {padding:20px 4%}
+  .hero {padding:32px 20px}
+  .editor {grid-template-columns:1fr}
+  .stage {min-height:300px}
+}
 </style>
 </head>
+
 <body>
-<header><div class="brand">GTech <span>Design Studio</span></div><div><span id="userEmail" class="muted"></span> <button id="logout" class="secondary" hidden>Sign out</button></div></header>
-<main class="wrap">
-<section class="hero"><p class="muted">WELCOME TO YOUR CREATIVE SPACE</p><h1>Make designs that<br><span style="color:#a78bfa">stand out.</span></h1><p>Create flyers, birthday designs, sale posters and social media graphics using the simple design workspace below.</p></section>
-<h2>Choose a starting point</h2>
-<div class="cards">
-<div class="card"><div style="font-size:30px">🎂</div><h3>Birthday Design</h3><p class="muted">Create a celebration graphic.</p><button onclick="startTemplate('Birthday Celebration')">Use template</button></div>
-<div class="card"><div style="font-size:30px">📣</div><h3>Business Flyer</h3><p class="muted">Promote a product or service.</p><button onclick="startTemplate('Your Business Here')">Use template</button></div>
-<div class="card"><div style="font-size:30px">🛍️</div><h3>Sale Poster</h3><p class="muted">Announce a special offer.</p><button onclick="startTemplate('BIG SALE')">Use template</button></div>
-<div class="card"><div style="font-size:30px">📱</div><h3>Social Media</h3><p class="muted">Create a post for your page.</p><button onclick="startTemplate('Follow Us')">Use template</button></div>
+
+<!-- GT OPENING -->
+<div id="splash">
+  <div class="splash-content">
+    <div class="splash-logo">GT</div>
+    <div class="splash-name">GTECH</div>
+    <div class="splash-tag">DESIGN STUDIO</div>
+  </div>
 </div>
-<section class="editor" id="studio"><aside class="tools"><h2>Design tools</h2><label>Add text</label><input id="textInput" placeholder="Type your text"><button id="addText">Add text</button><label>Text colour</label><input id="textColor" type="color" value="#222222"><label>Background colour</label><input id="bgColor" type="color" value="#ffffff"><button id="addShape" class="secondary">Add a shape</button><label>Upload photo</label><input id="photoInput" type="file" accept="image/*"><button id="download">Download PNG</button><p class="muted" style="font-size:12px">Your current design is edited in this browser. Cloud design saving and AI image generation are not enabled yet.</p></aside>
-<div><div class="toolbar"><button class="secondary" id="clear">Clear canvas</button><button class="secondary" id="share">Share</button></div><div class="stage"><canvas id="canvas" width="800" height="600"></canvas></div></div></section>
+
+<header>
+  <div class="brand">
+    GTech <b>Studio.</b>
+    <small>CREATE WITHOUT LIMITS</small>
+  </div>
+  <div class="header-right">
+    <span id="userEmail"></span>
+    <button id="logout" class="secondary" hidden>Sign out</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <div class="eyebrow">WELCOME TO GTECH DESIGN STUDIO</div>
+  <h1>Your ideas.<br><span>Your creativity.</span></h1>
+  <p>
+    Turn your imagination into beautiful designs.
+    Create posters, flyers, social media graphics
+    and more with GTech Design Studio.
+  </p>
+  <div class="hero-buttons">
+    <button class="primary" onclick="goToEditor()">Start designing →</button>
+    <button class="secondary" onclick="document.getElementById('templates').scrollIntoView({behavior:'smooth'})">Explore templates</button>
+  </div>
+</section>
+
+<h2 class="section-title" id="templates">Explore design templates</h2>
+
+<div class="cards">
+
+<div class="card">
+  <div class="card-icon">🎂</div>
+  <h3>Birthday Designs</h3>
+  <p>Create beautiful birthday graphics and celebration posters.</p>
+  <button class="primary" onclick="startTemplate('HAPPY BIRTHDAY')">Create design</button>
+</div>
+
+<div class="card">
+  <div class="card-icon">🏢</div>
+  <h3>Business Flyers</h3>
+  <p>Promote your business, products and services.</p>
+  <button class="primary" onclick="startTemplate('YOUR BUSINESS HERE')">Create design</button>
+</div>
+
+<div class="card">
+  <div class="card-icon">🔥</div>
+  <h3>Sale Posters</h3>
+  <p>Announce special offers and promotions.</p>
+  <button class="primary" onclick="startTemplate('BIG SALE')">Create design</button>
+</div>
+
+<div class="card">
+  <div class="card-icon">📱</div>
+  <h3>Social Media</h3>
+  <p>Create graphics for your social media pages.</p>
+  <button class="primary" onclick="startTemplate('FOLLOW US')">Create design</button>
+</div>
+
+<div class="card">
+  <div class="card-icon">🎓</div>
+  <h3>Education</h3>
+  <p>Design educational announcements and graphics.</p>
+  <button class="primary" onclick="startTemplate('LEARN SOMETHING NEW')">Create design</button>
+</div>
+
+<div class="card">
+  <div class="card-icon">🎉</div>
+  <h3>Events</h3>
+  <p>Create invitations and event announcements.</p>
+  <button class="primary" onclick="startTemplate('YOU ARE INVITED')">Create design</button>
+</div>
+
+</div>
+
+<h2 class="section-title">Your creative workspace</h2>
+
+<section class="editor" id="studio">
+
+<aside class="tools">
+  <h3>Design tools</h3>
+
+  <label>Add text</label>
+  <input id="textInput" placeholder="Type your text">
+  <button class="primary" id="addText">Add text</button>
+
+  <label>Text colour</label>
+  <input class="color-input" id="textColor" type="color" value="#087cff">
+
+  <label>Background colour</label>
+  <input class="color-input" id="bgColor" type="color" value="#ffffff">
+
+  <button class="secondary" id="addShape">Add shape</button>
+
+  <label>Upload photo</label>
+  <input id="photoInput" type="file" accept="image/*">
+
+  <button class="primary" id="download">Download PNG</button>
+
+  <p class="muted" style="font-size:11px;line-height:1.6">
+    Create your design and download it directly to your device.
+  </p>
+</aside>
+
+<div class="workspace">
+  <h2>Design canvas</h2>
+
+  <div class="toolbar">
+    <button class="secondary" id="clear">Clear</button>
+    <button class="secondary" id="share">Share</button>
+  </div>
+
+  <div class="stage">
+    <canvas id="canvas" width="800" height="600"></canvas>
+  </div>
+</div>
+
+</section>
 </main>
+
+<footer>
+  <strong>GTECH DESIGN STUDIO</strong><br>
+  Your creativity. Your identity. Your studio.<br>
+  © 2026 GTech Design Studio. All rights reserved.
+</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+// SUPABASE CONNECTION
 const SUPABASE_URL='https://mtiyvjibhxktjrrsjitc.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_4DgqZXT-c9QpIqp1hYa6jQ_looYG-2U';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-(async()=>{const {data:{session}}=await sb.auth.getSession();if(!session){location.replace('login.html');return;}document.getElementById('userEmail').textContent=session.user.email||'';document.getElementById('logout').hidden=false;})();
-document.getElementById('logout').onclick=async()=>{await sb.auth.signOut();location.replace('login.html');};
-const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d');let items=[];
-function redraw(){ctx.fillStyle=document.getElementById('bgColor').value;ctx.fillRect(0,0,canvas.width,canvas.height);for(const it of items){if(it.type==='text'){ctx.fillStyle=it.color;ctx.font=it.font||'bold 48px Arial';ctx.fillText(it.text,it.x,it.y);}else if(it.type==='rect'){ctx.fillStyle=it.color;ctx.fillRect(it.x,it.y,it.w,it.h);}else if(it.type==='image'){ctx.drawImage(it.image,it.x,it.y,it.w,it.h);}}}
-function startTemplate(text){items=[{type:'text',text,x:70,y:290,color:'#222',font:'bold 58px Arial'}];redraw();document.getElementById('studio').scrollIntoView({behavior:'smooth'});}
-document.getElementById('addText').onclick=()=>{const text=document.getElementById('textInput').value.trim();if(!text)return;items.push({type:'text',text,x:60,y:100+items.length*65,color:document.getElementById('textColor').value,font:'bold 44px Arial'});redraw();};
+
+const sb=window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+(async()=>{
+  const {data:{session},error}=await sb.auth.getSession();
+
+  if(error || !session){
+    location.replace('login.html');
+    return;
+  }
+
+  document.getElementById('userEmail').textContent=
+    session.user.email||'';
+
+  document.getElementById('logout').hidden=false;
+})();
+
+document.getElementById('logout').onclick=async()=>{
+  await sb.auth.signOut();
+  location.replace('login.html');
+};
+
+// GT OPENING ANIMATION
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('splash').classList.add('hide');
+  },2400);
+});
+
+// CANVAS EDITOR
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+let items=[];
+
+function redraw(){
+  ctx.fillStyle=document.getElementById('bgColor').value;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  for(const it of items){
+    if(it.type==='text'){
+      ctx.fillStyle=it.color;
+      ctx.font=it.font||'bold 48px Arial';
+      ctx.fillText(it.text,it.x,it.y);
+    }
+
+    if(it.type==='rect'){
+      ctx.fillStyle=it.color;
+      ctx.fillRect(it.x,it.y,it.w,it.h);
+    }
+
+    if(it.type==='image'){
+      ctx.drawImage(it.image,it.x,it.y,it.w,it.h);
+    }
+  }
+}
+
+function goToEditor(){
+  document.getElementById('studio').scrollIntoView({
+    behavior:'smooth'
+  });
+}
+
+function startTemplate(text){
+  items=[{
+    type:'text',
+    text:text,
+    x:70,
+    y:290,
+    color:'#087cff',
+    font:'bold 58px Arial'
+  }];
+
+  document.getElementById('bgColor').value='#ffffff';
+  redraw();
+  goToEditor();
+}
+
+document.getElementById('addText').onclick=()=>{
+  const text=document.getElementById('textInput').value.trim();
+  if(!text)return;
+
+  items.push({
+    type:'text',
+    text:text,
+    x:60,
+    y:100+items.length*65,
+    color:document.getElementById('textColor').value,
+    font:'bold 44px Arial'
+  });
+
+  redraw();
+};
+
 document.getElementById('bgColor').oninput=redraw;
-document.getElementById('addShape').onclick=()=>{items.push({type:'rect',x:100,y:150,w:240,h:120,color:document.getElementById('textColor').value});redraw();};
-document.getElementById('photoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const scale=Math.min(400/img.width,300/img.height,1);items.push({type:'image',image:img,x:100,y:100,w:img.width*scale,h:img.height*scale});redraw();};img.src=URL.createObjectURL(f);};
-document.getElementById('clear').onclick=()=>{items=[];redraw();};
-document.getElementById('download').onclick=()=>{const a=document.createElement('a');a.download='gtech-design.png';a.href=canvas.toDataURL('image/png');a.click();};
-document.getElementById('share').onclick=async()=>{canvas.toBlob(async blob=>{const file=new File([blob],'gtech-design.png',{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'My GTech design'});}catch(e){}}else{document.getElementById('download').click();alert('Your design was downloaded. You can now share it from your phone.');}});};
+
+document.getElementById('addShape').onclick=()=>{
+  items.push({
+    type:'rect',
+    x:100,
+    y:150,
+    w:240,
+    h:120,
+    color:document.getElementById('textColor').value
+  });
+  redraw();
+};
+
+document.getElementById('photoInput').onchange=e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+
+  const img=new Image();
+
+  img.onload=()=>{
+    const scale=Math.min(
+      400/img.width,
+      300/img.height,
+      1
+    );
+
+    items.push({
+      type:'image',
+      image:img,
+      x:100,
+      y:100,
+      w:img.width*scale,
+      h:img.height*scale
+    });
+
+    redraw();
+  };
+
+  img.src=URL.createObjectURL(f);
+};
+
+document.getElementById('clear').onclick=()=>{
+  items=[];
+  redraw();
+};
+
+document.getElementById('download').onclick=()=>{
+  const a=document.createElement('a');
+  a.download='gtech-design.png';
+  a.href=canvas.toDataURL('image/png');
+  a.click();
+};
+
+document.getElementById('share').onclick=async()=>{
+  canvas.toBlob(async blob=>{
+    const file=new File(
+      [blob],
+      'gtech-design.png',
+      {type:'image/png'}
+    );
+
+    if(navigator.share && navigator.canShare?.({files:[file]})){
+      try{
+        await navigator.share({
+          files:[file],
+          title:'My GTech design'
+        });
+      }catch(e){}
+    }else{
+      document.getElementById('download').click();
+      alert('Your design has been downloaded.');
+    }
+  });
+};
+
 redraw();
 </script>
-</body></html>
+
+</body>
+</html>
